@@ -76,3 +76,53 @@ Substack mit Verweis auf das Original. Substack-Slugs bewusst identisch halten.
 - Rollback-Anker: Tag `textstand-advisory-2026-07-21` (Stand vor dem Relaunch).
 - Das Repo `../alker_legacy` ist LEGACY (alter statischer Export) — nie dort arbeiten.
 - Migrationshistorie der 43 Substack-Artikel: `../alker_legacy/_briefing/migration alker blog/MIGRATIONSREPORT.md`.
+
+## Ergänzt aus dev-setup (6. Dezember 2026)
+
+### Stack und wichtige Ordner
+
+- Typ: Web, statische Seite mit Astro 6 (Node, ES-Module). Keine Datenbank, kein Server-Code.
+- Repo: `JUEALKER/alker-io-v2`. Vercel-Projekt `alker-io-v2` im Account `alker`.
+- `src/content/writing/`: Artikel. `src/pages/`, `src/layouts/`, `src/components/`: Seiten und Aufbau. `src/styles/`: CSS. `public/`: feste Dateien wie Schriften.
+- `_blog/`: Entwürfe, gitignored. `dist/` und `.astro/`: Build-Ausgabe, gitignored.
+
+### Starten, bauen, testen
+
+| Zweck | Befehl |
+|---|---|
+| Abhängigkeiten | `npm ci` (Lockfile ist `package-lock.json`) |
+| Lokal starten | `npm run dev` |
+| Build | `npm run build` (prüft nebenbei das Artikel-Schema) |
+| Vorschau des Builds | `npm run preview`, oder Vorschau-Konfiguration `alker-io-dist` (Port 4174, liefert `dist/`) |
+| Tests | keine vorhanden. Der Build ist die Prüfung. |
+
+Lange Ausgaben in eine Datei umleiten und nur Fehler und Zusammenfassung lesen.
+
+### Deployment
+
+- Push auf `main` geht live (siehe oben). Jeder andere Branch erzeugt eine Preview. Es gibt keine Datenbank, Previews berühren also keine Produktionsdaten.
+- Vercel-Befehle mit `direnv exec . vercel …`.
+
+### Definition of Done
+
+1. `npm run build` läuft fehlerfrei durch.
+2. Keine Tests vorhanden. Geänderte Seiten im Build-Ergebnis geöffnet und angesehen.
+3. Der Reviewer (ein frischer Agent, der den Code nicht geschrieben hat) hat keine offenen kritischen Funde.
+4. Der Prüfer hat das Ergebnis wie ein Nutzer geöffnet und Screenshots der geänderten Stellen gemacht.
+5. Der Bericht an Jürgen ist geschrieben: was neu ist, Screenshots, Funde, was offen ist, wie er es selbst ausprobiert.
+
+Was nicht geprüft werden konnte, steht im Bericht als „nicht geprüft“ und gilt nicht als erledigt.
+
+### Ergänzungen zu „Was Claude in diesem Projekt nie tun darf“
+
+- `.env*`-Dateien, Schlüssel und Zertifikate lesen, ausgeben oder irgendwohin schreiben.
+- Force-Push, Branches löschen. Gearbeitet wird auf einem eigenen Branch oder in einem Worktree.
+- Etwas live schalten ohne Jürgens Ansage: Produktions-Deploy, Domains. Ein Push auf `main` ist ein Produktions-Deploy.
+- Nachrichten, Mails oder Posts an echte Empfänger auslösen.
+
+### Arbeitsweise mit Jürgen
+
+- Jürgen liest keinen Code. Berichte auf Deutsch, in Klartext, mit Screenshots statt Code.
+- Kurze Sätze. Keine KI-typischen Gegenüberstellungen („nicht X, sondern Y“), keine gespiegelten Satzpaare, keine Dreierreihen als Pointe, keine Gedankenstriche als Stilmittel.
+- Für neue Funktionen den Ablauf `/dev-setup:feature` nutzen.
+- Am Ende eines Arbeitsschritts den Stand nach work-space sichern (Skill `status-sichern`).
